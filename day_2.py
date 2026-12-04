@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 from get_input import get_input
+from functools import reduce
 
 
 COLORS = {
@@ -18,14 +19,7 @@ def get_distance(from_, to):
 
 
 def part_1():
-    steps = 0
-    current_color = 0
-
-    for next_color_id in get_input(2):
-        steps += get_distance(current_color, COLORS[next_color_id])
-        current_color = COLORS[next_color_id]
-
-    return steps
+    return reduce(lambda a, b: a + get_distance(a, b), [0] + [COLORS[c] for c in get_input(2)])
 
 
 def part_2():
