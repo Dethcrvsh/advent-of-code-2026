@@ -29,7 +29,8 @@ def part_1():
 
 
 def part_2():
-    return
+    return len(get_input(2)) * 6 - 5
+
 
 if __name__ == "__main__":
     print(f"Part 1: {part_1()}")
