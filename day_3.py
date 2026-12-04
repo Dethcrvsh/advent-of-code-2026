@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 from get_input import get_input
+from itertools import combinations
 
 
 GROUND = '.'
@@ -37,7 +38,29 @@ def part_1():
 
 
 def part_2():
-    pass
+    grid = get_input(3).splitlines()
+    trees = set(
+        (x, y)
+        for x in range(len(grid[0]))
+        for y in range(len(grid))
+        if grid[y][x] == TREE
+    )
+    num_of_squares = 0
+
+    for (x1, y1), (x2, y2) in combinations(trees, 2):
+        # Middle point
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        # Delta
+        dx, dy = x2 - x1, y2 - y1
+
+        # Calculate the remaining verticies
+        c = (mx - dy/2, my + dx/2)
+        d = (mx + dy/2, my - dx/2)
+
+        if c in trees and d in trees:
+            num_of_squares += 1
+
+    return num_of_squares // 2
 
 if __name__ == "__main__":
     print(f"Part 1: {part_1()}")
